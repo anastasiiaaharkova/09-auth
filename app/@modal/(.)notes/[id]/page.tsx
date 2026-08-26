@@ -5,7 +5,7 @@ import {
 } from "@tanstack/react-query";
 
 import NotePreviewClient from "./NotePreview.client";
-import { fetchNoteById } from "@/lib/api";
+import { fetchNoteById } from "@/lib/api/serverApi";
 
 interface NotesProps {
   params: Promise<{ id: string }>

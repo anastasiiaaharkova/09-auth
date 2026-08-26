@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-import type { CreateNoteRequest }  from '../api';
+import type { CreateNoteRequest }  from '../api/clientApi';
 
 const initialDraft: CreateNoteRequest = {
   title: '',

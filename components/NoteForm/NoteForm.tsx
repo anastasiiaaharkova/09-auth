@@ -8,7 +8,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
-import { createNote } from '@/lib/api';
+import { createNote } from '@/lib/api/clientApi';
 
 export interface NoteFormValues {
     title: string;
