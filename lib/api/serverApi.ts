@@ -60,7 +60,14 @@ const getHeaders = async () => {
   };
 };
 
-// fetchNotes
-// fetchNoteById
-// getMe
-// checkSession 
+
+
+export const getServerMe = async (): Promise<User> => {
+  const cookieStore = await cookies();
+  const { data } = await nextServer.get('/auth/me', {
+    headers: {
+      Cookie: cookieStore.toString(),
+    },
+  });
+  return data;
+};
