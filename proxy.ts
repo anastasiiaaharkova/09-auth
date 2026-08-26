@@ -25,13 +25,22 @@ export async function proxy(request: NextRequest) {
       if (setCookie) {
         const cookieArray = Array.isArray(setCookie) ? setCookie : [setCookie];
         for (const cookieStr of cookieArray) {
-		  const parsed = parseSetCookie(cookieStr);
-            
-          if (parsed.value) {
-			cookieStore.set(parsed.name, parsed.value, parsed);
-		  }          
+          const { name, value, ...parsedOptions } = parseSetCookie(cookieStr);
+
+          if (value) {
+            cookieStore.set(name, value, {
+              ...(parsedOptions.path && { path: parsedOptions.path }),
+              ...(parsedOptions.expires && { expires: parsedOptions.expires }),
+              ...(parsedOptions.maxAge !== undefined && { maxAge: parsedOptions.maxAge }),
+              ...(parsedOptions.domain && { domain: parsedOptions.domain }),
+              ...(parsedOptions.secure !== undefined && { secure: parsedOptions.secure }),
+              ...(parsedOptions.httpOnly !== undefined && { httpOnly: parsedOptions.httpOnly }),
+              ...(parsedOptions.sameSite && { sameSite: parsedOptions.sameSite }),
+              ...(parsedOptions.partitioned !== undefined && { partitioned: parsedOptions.partitioned }),
+              path: parsedOptions.path ?? '/',
+            });
+          }
         }
-        
       }
 
       if (data.status >= 200 && data.status < 300) {

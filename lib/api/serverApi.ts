@@ -7,11 +7,10 @@ import { User } from '@/types/user'
 export interface FetchNotesResponse {
   notes: Note[];
   totalPages: number;
-  tag: string;
 } 
 
 export const fetchNotes = async (search: string, page = 1, perPage = 12, tag = ""): Promise<FetchNotesResponse> => {
-  const response = await nextServer.get<FetchNotesResponse>('notes', {
+  const response = await nextServer.get<FetchNotesResponse>('/notes', {
        headers: await getHeaders(),
         params: {
             search,

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import { getMe } from '@/lib/api/serverApi';
 import css from './ProfilePage.module.css';
@@ -33,7 +34,7 @@ const Profile = async () => {
 	     </Link>
 	   </div>
      <div className={css.avatarWrapper}>
-      <img
+      <Image
         src={user.avatar}
         alt="User Avatar"
         width={120}

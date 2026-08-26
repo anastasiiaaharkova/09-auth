@@ -11,7 +11,6 @@ import { User } from "@/types/user";
 export interface FetchNotesResponse {
   notes: Note[];
   totalPages: number;
-  tag: string;
 } 
 
 export interface CreateNoteRequest {
@@ -24,7 +23,7 @@ export interface CreateNoteRequest {
 //: functions
 
 export const fetchNotes = async (search: string, page = 1, perPage = 12, tag = ""): Promise<FetchNotesResponse> => {
-    const response = await nextServer.get<FetchNotesResponse>('notes', {
+    const response = await nextServer.get<FetchNotesResponse>('/notes', {
         params: {
             search,
             page,
@@ -38,12 +37,12 @@ export const fetchNotes = async (search: string, page = 1, perPage = 12, tag = "
 
 
 export const createNote = async (note: CreateNoteRequest): Promise<Note> => {
-    const response = await nextServer.post<Note>('notes', note);
+    const response = await nextServer.post<Note>('/notes', note);
     return response.data;
 }
 
 export const deleteNote = async (id: string): Promise<Note> => {
-    const response = await nextServer.delete<Note>(`notes/${id}`);
+    const response = await nextServer.delete<Note>(`/notes/${id}`);
     return response.data;
 }
 
@@ -87,7 +86,7 @@ export const checkSession = async (): Promise<boolean> => {
   return response.data.success;
 };
 
-export const getMe = async () => {
+export const getMe = async (): Promise<User> => {
   const {data} = await nextServer.get<User>('/users/me');
   return data;
 };
